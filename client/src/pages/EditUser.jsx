@@ -12,20 +12,19 @@ function EditUser() {
     gender: "",
   });
 
-useEffect(() => {
-  fetchUser();
-  
-}, []);
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await API.get(`/users/${id}`);
+        setForm(res.data.data);
+      } catch (error) {
+        console.error(error);
+        alert("Error loading user");
+      }
+    };
 
-  const fetchUser = async () => {
-    try {
-      const res = await API.get(`/users/${id}`);
-      setForm(res.data.data);
-    } catch (error) {
-      console.error(error);
-      alert("Error loading user");
-    }
-  };
+    fetchUser();
+  }, [id]);
 
   const handleChange = (e) => {
     setForm({
@@ -48,80 +47,48 @@ useEffect(() => {
   };
 
   return (
-    <div className="container-fluid mt-4">
-      <div className="row justify-content-center">
-        <div className="col-lg-6 col-md-8 col-12">
-
-          <div className="card bg-dark text-light shadow-lg p-4">
-
-            <h3 className="mb-4 text-center">
-              Edit User
-            </h3>
-
-            <form onSubmit={handleSubmit}>
-
-              {/* Full Name */}
-              <div className="mb-3">
-                <label className="form-label">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  name="fullname"
-                  className="form-control"
-                  value={form.fullname}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              {/* Email */}
-              <div className="mb-3">
-                <label className="form-label">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  className="form-control"
-                  value={form.email}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              {/* Gender */}
-              <div className="mb-4">
-                <label className="form-label">
-                  Gender
-                </label>
-                <select
-                  name="gender"
-                  className="form-select"
-                  value={form.gender}
-                  onChange={handleChange}
-                >
-                  <option value="">Select gender</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              {/* Button */}
-              <button
-                type="submit"
-                className="btn btn-warning w-100"
-              >
-                Update User
-              </button>
-
-            </form>
-
-          </div>
-
+    <div className="page-wrap form-page">
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">Workspace / Users</p>
+          <h1>Edit user</h1>
         </div>
-      </div>
+        <button type="button" className="secondary-action" onClick={() => navigate("/")}>Cancel</button>
+      </header>
+
+      <section className="form-card">
+        <div className="form-heading">
+          <span className="form-icon">E</span>
+          <div>
+            <h2>User information</h2>
+            <p>Update this user's profile details.</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="user-form">
+          <label>
+            <span>Full name</span>
+            <input type="text" name="fullname" value={form.fullname} onChange={handleChange} required />
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" value={form.email} onChange={handleChange} required />
+          </label>
+          <label>
+            <span>Gender</span>
+            <select name="gender" value={form.gender} onChange={handleChange} required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <div className="form-actions">
+            <button type="button" className="secondary-action" onClick={() => navigate("/")}>Cancel</button>
+            <button type="submit" className="primary-action">Save changes</button>
+          </div>
+        </form>
+      </section>
     </div>
   );
 }

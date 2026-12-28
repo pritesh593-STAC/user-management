@@ -23,7 +23,7 @@ function AddUser() {
 
     try {
       await API.post("/users", form);
-      alert("User added successfully!");
+      setForm({ fullname: "", email: "", gender: "" });
       navigate("/");
     } catch (error) {
       console.error(error);
@@ -32,59 +32,65 @@ function AddUser() {
   };
 
   return (
-    <div className="container-fluid mt-4">
-      <div className="row justify-content-center">
-        <div className="col-lg-6 col-md-8 col-12">
-          <div className="card bg-dark text-light shadow-lg p-4">
-            <h3 className="mb-4 text-center">Add New User</h3>
+    <div className="page-wrap form-page">
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">Workspace / Users</p>
+          <h1>Add a new user</h1>
+        </div>
+        <button type="button" className="secondary-action" onClick={() => navigate("/")}>Cancel</button>
+      </header>
 
-            <form onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <label className="form-label">Full Name</label>
-                <input
-                  type="text"
-                  name="fullname"
-                  className="form-control"
-                  value={form.fullname}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="mb-3">
-                <label className="form-label">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  className="form-control"
-                  value={form.email}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="mb-4">
-                <label className="form-label">Gender</label>
-                <select
-                  name="gender"
-                  className="form-select"
-                  value={form.gender}
-                  onChange={handleChange}
-                >
-                  <option value="">Select gender</option>
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <button type="submit" className="btn btn-success w-100">
-                Save User
-              </button>
-            </form>
+      <section className="form-card">
+        <div className="form-heading">
+          <span className="form-icon">+</span>
+          <div>
+            <h2>Personal information</h2>
+            <p>Enter the details for the new workspace user.</p>
           </div>
         </div>
-      </div>
+
+        <form onSubmit={handleSubmit} className="user-form">
+          <label>
+            <span>Full name</span>
+            <input
+              type="text"
+              name="fullname"
+              placeholder="e.g. Alex Morgan"
+              value={form.fullname}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            <span>Email address</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="alex@example.com"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            <span>Gender</span>
+            <select name="gender" value={form.gender} onChange={handleChange} required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <div className="form-actions">
+            <button type="button" className="secondary-action" onClick={() => navigate("/")}>Cancel</button>
+            <button type="submit" className="primary-action">Create user</button>
+          </div>
+        </form>
+      </section>
     </div>
   );
 }

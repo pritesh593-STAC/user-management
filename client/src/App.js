@@ -9,14 +9,17 @@ import EditUser from "./pages/EditUser";
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-
-      <Routes>
-        <Route path="/" element={<UserList />} />
-        <Route path="/add" element={<AddUser />} />
-        <Route path="/view/:id" element={<ViewUser />} />
-        <Route path="/edit/:id" element={<EditUser />} />
-      </Routes>
+      <div className="app-shell">
+        <Navbar />
+        <main className="app-main">
+          <Routes>
+            <Route path="/" element={<UserList />} />
+            <Route path="/add" element={<AddUser />} />
+            <Route path="/view/:id" element={<ViewUser />} />
+            <Route path="/edit/:id" element={<EditUser />} />
+          </Routes>
+        </main>
+      </div>
     </BrowserRouter>
   );
 }

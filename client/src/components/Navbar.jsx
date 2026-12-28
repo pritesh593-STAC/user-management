@@ -1,42 +1,35 @@
-import { Link } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 function Navbar() {
+  const location = useLocation();
+  const isFormPage = location.pathname === "/add" || location.pathname.startsWith("/edit/");
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container-fluid">
+    <aside className="app-sidebar">
+      <NavLink to="/" className="brand" aria-label="Helio home">
+        <span className="brand-mark">H</span>
+        <span>Helio</span>
+      </NavLink>
 
-        {/* Logo */}
-        <Link to="/" className="navbar-brand">
-          User Dashboard
-        </Link>
+      <nav className="sidebar-nav" aria-label="Main navigation">
+        <NavLink to="/" end className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+          <span className="nav-icon">U</span>
+          <span>Users</span>
+        </NavLink>
+        <NavLink to="/add" className={({ isActive }) => `nav-item ${isActive || isFormPage ? "active" : ""}`}>
+          <span className="nav-icon">+</span>
+          <span>Add user</span>
+        </NavLink>
+      </nav>
 
-        {/* Mobile toggle button */}
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        {/* Collapsible menu */}
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <div className="ms-auto d-flex gap-2">
-
-            <Link to="/" className="btn btn-outline-light">
-              Home
-            </Link>
-
-            <Link to="/add" className="btn btn-primary">
-              Add User
-            </Link>
-
-          </div>
+      <div className="sidebar-profile">
+        <span className="profile-avatar">A</span>
+        <div>
+          <strong>Admin</strong>
+          <small>Workspace</small>
         </div>
-
       </div>
-    </nav>
+    </aside>
   );
 }
 
